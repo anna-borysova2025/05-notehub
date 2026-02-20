@@ -2,14 +2,14 @@ import axios from 'axios';
 import type { Note } from '../types/note';
 
 interface ApiResponse {
-  notes: Note[],
-  totalPages: number,
+  notes: Note[];
+  totalPages: number;
 }
 
 interface NewNote {
-  title: string,
-  content: string, 
-  tag: string,
+  title: string;
+  content: string;
+  tag: string;
 }
 
 const noteApi = axios.create({
@@ -23,7 +23,7 @@ export const fetchNotes = async (
   searchText: string,
   page: number = 1,
   perPage: number = 12,
-) : Promise<ApiResponse> => {
+): Promise<ApiResponse> => {
   const response = await noteApi.get<ApiResponse>('/notes', {
     params: {
       search: searchText,
@@ -40,6 +40,6 @@ export const createNote = async (newNote: NewNote) => {
 };
 
 export const deleteNote = async (noteId: string) => {
-  const response = await noteApi.delete<Note>('/notes/${noteId}');
+  const response = await noteApi.delete<Note>(`/notes/${noteId}`);
   return response.data;
 };
